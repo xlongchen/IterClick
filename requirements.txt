@@ -1,0 +1,8 @@
+# Direct dependencies for the paper implementation, charts and CPU tests.
+# Python 3.10. Select the PyTorch wheel for the target accelerator separately.
+numpy==1.26.4
+scipy==1.15.3
+opencv-python==4.8.0.76
+torch==2.1.2
+matplotlib==3.10.9
+pytest==8.2.2

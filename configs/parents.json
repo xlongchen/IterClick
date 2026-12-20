@@ -1,0 +1,92 @@
+{
+  "auto_unet": {
+    "training": {
+      "epochs": 30,
+      "batch_size": 4,
+      "num_workers": 4,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0001,
+      "bce_weight": 1.0,
+      "dice_weight": 1.0,
+      "positive_weight": null,
+      "amp": true,
+      "drop_last": true
+    },
+    "validation": {
+      "batch_size": 1,
+      "num_workers": 4,
+      "threshold": 0.5
+    },
+    "prediction": {
+      "batch_size": 4,
+      "num_workers": 4,
+      "threshold": 0.5
+    }
+  },
+  "prompt_unet": {
+    "training": {
+      "epochs": 30,
+      "batch_size": 4,
+      "num_workers": 4,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0001,
+      "bce_weight": 1.0,
+      "dice_weight": 1.0,
+      "positive_weight": null,
+      "amp": true,
+      "drop_last": true
+    },
+    "validation": {
+      "setting": "click_1",
+      "batch_size": 1,
+      "num_workers": 4,
+      "threshold": 0.5
+    },
+    "prompt": {
+      "sigma": 8.0,
+      "negative_ring_radius": 12,
+      "negative_clicks": 0,
+      "box_jitter": 0.05,
+      "box_min_margin": 2,
+      "box_boundary_width": 2,
+      "train_schedule": [
+        {
+          "setting": "none",
+          "weight": 0.15
+        },
+        {
+          "setting": "click_1",
+          "weight": 0.35
+        },
+        {
+          "setting": "click_3",
+          "weight": 0.3
+        },
+        {
+          "setting": "box",
+          "weight": 0.2
+        }
+      ]
+    }
+  },
+  "parent": {
+    "training": {
+      "epochs": 30,
+      "batch_size": 4,
+      "num_workers": 4,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.0001,
+      "bce_weight": 1.0,
+      "dice_weight": 1.0,
+      "positive_weight": null,
+      "amp": true,
+      "drop_last": true
+    },
+    "validation": {
+      "setting": "click_3",
+      "batch_size": 1,
+      "num_workers": 2,
+      "threshold": 0.5
+    }
+  }
+}

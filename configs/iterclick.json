@@ -1,0 +1,137 @@
+{
+  "data": {
+    "root": "images",
+    "split_dir": "splits",
+    "train_split": "train.txt",
+    "val_split": "val.txt",
+    "image_size": [
+      512,
+      512
+    ],
+    "prompt_source_masks": {
+      "auto_pred": {
+        "enabled": true,
+        "root": "auto/{seed}",
+        "kind": "pred",
+        "suffix": "_pred.png",
+        "threshold": 0.5,
+        "split_subdirs": true,
+        "patient_subdirs": true,
+        "missing": "error"
+      },
+      "auto_fn": {
+        "enabled": true,
+        "root": "auto/{seed}",
+        "kind": "fn",
+        "suffix": "_fn.png",
+        "threshold": 0.5,
+        "split_subdirs": true,
+        "patient_subdirs": true,
+        "missing": "error"
+      },
+      "auto_fp": {
+        "enabled": true,
+        "root": "auto/{seed}",
+        "kind": "fp",
+        "suffix": "_fp.png",
+        "threshold": 0.5,
+        "split_subdirs": true,
+        "patient_subdirs": true,
+        "missing": "error"
+      }
+    },
+    "dataset": {
+      "patient_subdirs": true,
+      "pet_suffix": "_PET.png",
+      "ct_suffix": "_CT.png",
+      "mask_suffix": "_mask.png",
+      "normalization": "petct_default",
+      "mask_threshold": 0.5
+    },
+    "augmentation": {
+      "enabled": true,
+      "flip_probability": 0.5,
+      "rotate90_probability": 0.0
+    }
+  },
+  "model": {
+    "image_channels": 2,
+    "prompt_channels": 4,
+    "prompt_embed_channels": 8,
+    "out_channels": 1,
+    "base_channels": 32,
+    "dropout": 0.0
+  },
+  "prompt": {
+    "sigma": 8.0,
+    "negative_ring_radius": 12,
+    "negative_clicks": 1,
+    "positive_source": "mixed",
+    "box_source": "mask",
+    "fallback_to_mask": true,
+    "box_jitter": 0.05,
+    "box_min_margin": 2,
+    "box_boundary_width": 2,
+    "train_schedule": [
+      {
+        "setting": "none",
+        "weight": 0.05
+      },
+      {
+        "setting": "click_1",
+        "weight": 0.4
+      },
+      {
+        "setting": "click_3",
+        "weight": 0.4
+      },
+      {
+        "setting": "click_5",
+        "weight": 0.1
+      },
+      {
+        "setting": "box",
+        "weight": 0.05
+      }
+    ],
+    "negative_source": "auto_fp",
+    "negative_fallback_to_ring": true
+  },
+  "training": {
+    "epochs": 10,
+    "batch_size": 4,
+    "num_workers": 2,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.0001,
+    "bce_weight": 1.0,
+    "dice_weight": 1.0,
+    "positive_weight": null,
+    "amp": true,
+    "drop_last": true
+  },
+  "sources": {
+    "gt_n1": {
+      "positive_source_mix": {
+        "mask": 1.0
+      }
+    },
+    "mix_n1": {
+      "positive_source_mix": {
+        "auto_fn": 0.7,
+        "mask": 0.3
+      }
+    }
+  },
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "protocol": {
+    "parent_epoch": 30,
+    "rounds": 3,
+    "hold_probability": 0.1,
+    "threshold": 0.5,
+    "checkpoint": "final"
+  }
+}
