@@ -28,7 +28,7 @@ in [requirements.txt](requirements.txt) describe the tested core environment.
 Each optional baseline uses its own upstream dependencies.
 
 ```sh
-git clone https://github.com/CC2023GitHub/IterClick.git
+git clone https://github.com/xlongchen/IterClick.git
 cd IterClick
 python -m venv .venv
 . .venv/bin/activate
@@ -136,6 +136,6 @@ output of `git rev-parse HEAD` with this citation.
 
 > Chen X, Huang K, Lu J, Wang X. IterClick: Error-driven iterative training
 > with multi-round supervision for few-click interactive PET/CT tumor
-> segmentation. 2026. [GitHub repository](https://github.com/CC2023GitHub/IterClick).
+> segmentation. 2026. [GitHub repository](https://github.com/xlongchen/IterClick).
 
 This is a research implementation. No clinical deployment has been validated.
